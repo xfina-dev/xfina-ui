@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.0
+
+- **`Field`:** one labelled control, an Input or (with `options` or `groups`) a Select, from Labs' Portfolio Engine. The label is now tied to its control, which it was not in Labs, so clicking it focuses the control and a screen reader names it. New: `unit` inside the box, `hint` under it, and options as `{ value, label }`. With `buttons`, two or three short options are shown side by side as a Segmented, one click each, in the same height and place as a Select.
+- **`MoneyInput`:** a rupee amount typed as a number and a unit in one box (`[15][Cr|L|k]`), also from Labs. It now shows every digit (₹2,75,903 is 2.75903 L, where Labs showed 2.76 L, so editing it changed the amount), and an emptied box stays empty rather than reading as zero.
+
 ## 0.11.0
 
 - **`SeriesExplorer` moved to `xfina-ui/series-explorer`.** `import { SeriesExplorer, rowsFromCsv } from "xfina-ui"` no longer works; import them from the subpath instead. Nothing else about the component changes. On the main barrel it broke every site that has no ECharts installed: Labs' 0.10.0 upgrade failed with eleven `MISSING_EXPORT` errors against Vite's optional-peer stub, for a component Labs does not mount. The explorer's ECharts module is imported dynamically, which defers the fetch but not the resolution — its own imports are static, so a bundler resolves `echarts/charts` and the rest while it builds the entry point that reaches them, and that entry point was the barrel every site imports. With the explorer on its own entry point, a site that does not import the subpath never names ECharts, which is what the optional peer dependency claimed all along. A test walks the import graph of both entry points and fails if ECharts is reachable from the main one.
